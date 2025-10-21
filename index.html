@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Escaravelho Digital — Investigação Avançada</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wwt@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="branding">
+      <h1>Escaravelho Digital</h1>
+      <small>O Mistério de Águas Claras — Modo Interativo</small>
+    </div>
+    <div class="controls">
+      <button id="theme-toggle" title="Alternar tema">🕶️</button>
+      <button id="sound-toggle" title="Som ambiente">🔈</button>
+    </div>
+  </div>
+
+  <header id="intro">
+    <div class="intro-content">
+      <h2>Você recebeu uma encomenda.</h2>
+      <p>Endereçada a Hugo Maltese. Ele já não pode abrir. Seja bem-vindo, detetive — recupere pistas, converse com suspeitos e acerte o assassino.</p>
+      <div class="intro-actions">
+        <button id="start-btn">[ INICIAR INVESTIGAÇÃO ]</button>
+        <button id="load-btn" title="Carregar progresso">⤓ Carregar progresso</button>
+      </div>
+      <div class="mission">Missão: Colete <span id="required-clues">7</span> pistas e acuse o culpado.</div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="timeline" class="panel">
+      <h2>Linha do Tempo</h2>
+
+      <article class="timeline-event" data-id="day1">
+        <h3>DIA 1 — O Envio</h3>
+        <p>Hugo Maltese aparece morto em casa. Ao lado, uma caixa vermelha com um escaravelho entalhado. Assinatura: <strong>L.</strong></p>
+        <div class="evidence-thumb">
+          <img src="https://velhaonda.files.wordpress.com/2016/04/um-escaravelho-numa-caixa.jpg" alt="Caixa Vermelha (pista)" id="img-caixa">
+          <button class="inspect-image" data-img="img-caixa">Investigar Imagem</button>
+        </div>
+      </article>
+
+      <article class="timeline-event" data-id="day2">
+        <h3>DIA 2 — Clara</h3>
+        <p>Clara, cantora ruiva, recebe mensagem privada: "O inseto é o seu presente. — L."</p>
+        <button class="collect-btn" data-id="pista-clara">Anotar pista</button>
+        <div class="fake-dm">
+          <div class="dm-header">@assassino_escaravelho</div>
+          <div class="dm-body">Para Clara: <br>O inseto é o seu presente.<br>— L.</div>
+        </div>
+      </article>
+
+      <article class="timeline-event" data-id="day3">
+        <h3>DIA 3 — Mapa da Pensão (clique nos pontos)</h3>
+        <p>Use o mapa da pensão para investigar. Clique nos “hotspots” para descobrir bilhetes e objetos.</p>
+        <div class="map-wrapper">
+          <img src="https://i.redd.it/n7dwuwl1qy561.jpg" alt="Mapa da pensão" id="mapa">
+          <div class="hotspot" data-clue="bilhete-pensao" style="left:40%;top:30%" title="Sala 2"></div>
+          <div class="hotspot" data-clue="armario-antigo" style="left:70%;top:60%" title="Porão"></div>
+
+        </div>
+      </article>
+
+      <article class="timeline-event" data-id="day4">
+        <h3>DIA 4 — Gravação encontrada</h3>
+        <p>Um gravador antigo com uma mensagem cifrada foi achado no quarto de Hugo.</p>
+        <button class="play-audio" data-src="fala.mp3">Ouvir gravação</button>
+        <div class="cipher-box">
+          <p>Mensagem cifrada: <code id="cipher-text">MH DQ WUDQFDGR</code></p>
+          <label>Descriptografar (Cifra de César): <input id="caesar-shift" type="number" value="1" min="1" max="25" /> <button id="decipher-btn">Decifrar</button></label>
+          <p id="decipher-result" class="note"></p>
+        </div>
+      </article>
+
+      <article class="timeline-event" data-id="day5">
+        <h3>DIA 5 — Arquivo protegido</h3>
+        <p>Um arquivo com anotações pessoais foi protegido por senha. A senha está ligada a pistas físicas encontradas.</p>
+        <input id="file-password" placeholder="Digite a senha..." />
+        <button id="unlock-file">Abrir arquivo</button>
+        <div id="locked-file" class="locked">
+          <p>Arquivo protegido. Revele a senha para abrir.</p>
+        </div>
+      </article>
+
+      <article class="timeline-event interviews" data-id="day6">
+        <h3>DIA 6 — Entrevistas</h3>
+        <div class="suspects">
+          <div class="suspect-card" data-suspect="gedeon">
+            <img src="https://images.virgula.me/2014/11/foto-john-c-reilly-en-un-dios-salvaje-3-411-300x200.jpeg" alt="Sr. Gedeon">
+            <h4>Sr. Gedeon</h4>
+            <button class="open-interview" data-suspect="gedeon">Entrevistar</button>
+          </div>
+          <div class="suspect-card" data-suspect="oshea">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc4JhWFfxxey6B4GZDxHryX4IH2XKgHfaknQ&s" alt="Cora O'Shea">
+            <h4>Cora O'Shea</h4>
+            <button class="open-interview" data-suspect="oshea">Entrevistar</button>
+          </div>
+          <div class="suspect-card" data-suspect="graz">
+            <img src="https://fish.audio/_next/image/?url=https%3A%2F%2Fpublic-platform.r2.fish.audio%2Fcoverimage%2Fa5971a1fd805441aaf3b0bbe8c9f1ab6&w=256&q=75" alt="Jean Graz">
+            <h4>Jean Graz</h4>
+            <button class="open-interview" data-suspect="graz">Entrevistar</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <aside id="notebook" class="panel">
+      <h2>Caderno de Investigação</h2>
+      <div class="status">
+        <div>Pistas coletadas: <span id="clue-counter">0</span>/<span id="clue-goal">7</span></div>
+        <div id="progress-visual"></div>
+      </div>
+
+      <div id="drop-zone" class="drop-zone" aria-label="Arraste evidências aqui">
+        <p>Arraste evidências aqui</p>
+        <ul id="collected-list"></ul>
+      </div>
+
+      <h3>Lista de pistas</h3>
+      <ul id="clues-log"></ul>
+
+      <h3>Palpite Final</h3>
+      <select id="suspect-select">
+        <option value="">— Selecionar suspeito —</option>
+        <option value="gedeon">Sr. Gedeon</option>
+        <option value="oshea">Cora O'Shea</option>
+        <option value="graz">Jean Graz</option>
+      </select>
+      <button id="submit-guess">Acusar</button>
+      <p id="guess-feedback" class="note"></p>
+
+      <button id="reset-btn" class="muted">Reiniciar investigação</button>
+    </aside>
+
+  </main>
+
+  <div id="image-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Fechar">&times;</button>
+      <div id="image-zoom-area"></div>
+      <div id="image-hints"></div>
+    </div>
+  </div>
+
+  <div id="interview-modal" class="modal-overlay">
+    <div class="modal-content interview-modal">
+      <button class="close-btn" aria-label="Fechar">&times;</button>
+      <h3 id="interview-name">Entrevista</h3>
+      <div id="interview-body"></div>
+      <div class="interview-questions">
+        <button class="q-btn" data-q="q1">Onde estava na noite?</button>
+        <button class="q-btn" data-q="q2">Conhece as vítimas?</button>
+        <button class="q-btn" data-q="q3">Sobre escaravelhos?</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="ambience" loop>
+    <source src="audio.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
